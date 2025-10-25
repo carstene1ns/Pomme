@@ -182,6 +182,8 @@ OSErr FindFolder(short vRefNum, OSType folderType, Boolean createFolder, short* 
 			return fnfErr;
 		}
 		path = fs::path(home) / "Library" / "Preferences";
+#elif defined(__SWITCH__)
+		path = "sdmc:/switch/";
 #else
 		const char* home = getenv("XDG_CONFIG_HOME");
 		if (home)
